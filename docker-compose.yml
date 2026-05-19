@@ -1,0 +1,28 @@
+services:
+  ollama:
+    # build: ./
+    image: ollama/ollama
+    # stdin_open: true
+    # tty: true
+    ports:
+      - "11434:11434"
+    container_name: ollama
+    restart: unless-stopped
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      # - /Users/oleg/projects/grant:/home/oleg/projects/grant
+      # - ./claude-volume:/home/oleg/.claude
+      # - ./.claude.json:/home/oleg/.claude.json
+      - ./ollama:/root/.ollama
+    networks:
+      - ollama_network
+
+
+# volumes:
+#   ollama:
+
+
+networks:
+  ollama_network:
+    external: false
